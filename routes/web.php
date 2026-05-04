@@ -46,4 +46,9 @@ Route::get('/auth/redirect', [CustumerController::class, 'redirect'])->name('aut
 Route::get('/auth/google/callback', [CustumerController::class, 'callback'])->name('auth.callback');
 
 //logout
-Route::post('/logout',[CustumerController::class, 'logout'])->name('logout');
+Route::post('/logout',[CustumerController::class, 'logout'])->name('custumer.logout');
+Route::resource('backend/custumer', CustumerController::class, ['as' => 'backend'])->middleware('auth');
+
+//Route untuk menampilkan halaman akun customer
+Route::get('/customer/akun/{id}', [CustumerController::class, 'akun'])->name('customer.akun')->middleware('is.customer');
+Route::put('/customer/akun/{id}/update', [CustumerController::class, 'updateAkun'])->name('customer.update')->middleware('is.customer');

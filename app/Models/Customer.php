@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notification\Notifiable;
+use Illuminate\Notifications\Notifiable;
 
 class Customer extends Authenticatable
 {
@@ -28,7 +28,7 @@ class Customer extends Authenticatable
     ];
 
     public function user(){
-        return $this->belongsTo(User::class, 'user id', 'id');
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
     public static function boot(){
